@@ -1,0 +1,209 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    background-image: url(op.jpeg);
+    background-size: 100%;
+    background-attachment: fixed;
+}
+
+.parent-box {
+    background-color: #45465A59;
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(2px);
+    /* هذا السطر يجعل الخلفية خلف الصندوق مغبشة كالزجاج */
+    -webkit-backdrop-filter: blur(10px);
+    /* لدعم متصفح سفاري */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* إطار خفيف جداً ليعطي عمق للزجاج */
+    position: sticky;    /* جعل العنصر يلتصق */
+    top: 1px;           /* المسافة من فوق (ممكن تخليها 0 لو عايزه لازق في السقف تماماً) */
+    z-index: 1000;
+}
+
+.b.parent-box {
+    background-color: #45465A59;
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* ده اللي بيخلي العنوان في طرف والزراير في طرف */
+    flex-wrap: wrap; /* عشان لو الشاشة صغرت الحاجات متدخلش في بعضها */
+}
+
+.btn {
+    background-color: rgba(37, 38, 44, 0.49);
+    color: rgba(206, 196, 57, 1);
+    text-decoration: none; /* بيلغي الخط اللي تحت الكلام في اللينك */
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    display: inline-block; /* مهم جداً للينكات */
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background-color: rgba(206, 196, 57, 0.8);
+    color: #1e1e2e;
+    cursor: pointer;
+}
+
+/* عشان الزراير متبقاش لازقة في بعضها */
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+.menu-icon {
+    display: none;
+    font-size: 24px;
+    background: none;
+    color: #cebc39;
+    direction: none;
+    border: none;
+}
+
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background-color: #45465A59;
+    /* نفس لون الحاوية العلوية */
+    backdrop-filter: blur(10px);
+    /* تأثير الزجاج */
+    -webkit-backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    /* حركة بسيطة عند مرور الماوس */
+}
+
+.card h3 {
+    color: #cebc39;
+    /* لونك المفضل من الأزرار */
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.card a {
+    color: #cebc39;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.card a:hover {
+    border-bottom: 1px solid #cebc39;
+}
+
+.card-img {
+    width: 100%;
+    /* تأخذ عرض الكارد بالكامل */
+    height: 180px;
+    /* طول ثابت للصورة لتوحيد شكل الكاردات */
+    object-fit: cover;
+    /* أهم سطر: يمنع تمطط الصورة ويقصها بشكل متناسق */
+    border-radius: 10px;
+    /* انحناء بسيط ليماثل انحناء الكارد */
+    margin-bottom: 15px;
+    /* مسافة بين الصورة والعنوان */
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* إطار خفيف جداً */
+}/* --- إعدادات الكمبيوتر (الشاشات الكبيرة) --- */
+.menu-icon {
+    display: none; /* مخفي في الكمبيوتر */
+    font-size: 30px;
+    color: #cebc39;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* --- إعدادات الموبايل (أصغر من 600px) --- */
+@media (max-width: 600px) {
+    .menu-icon {
+        display: block; /* يظهر فقط في الموبايل */
+    }
+
+    .nav-links {
+        display: none; /* تختفي الروابط افتراضياً */
+        width: 100%;
+        flex-direction: column; /* الروابط تحت بعضها */
+        margin-top: 15px;
+        gap: 10px;
+    }
+
+    /* هذا الكلاس سيضيفه الجافا سكريبت لإظهار القائمة */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .btn {
+        width: 100%; /* الزر يأخذ العرض الكامل في الموبايل */
+        text-align: center;
+    }
+}
+.hero-section {
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    color: #cebc39; /* لونك المفضل */
+    margin-bottom: 20px;
+}
+
+.btn-large {
+    background-color: #cebc39;
+    color: #1e1e2e;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.schedule-container ul {
+    list-style: none;
+    padding: 0;
+    
+}
+
+.schedule-container li {
+    background: rgba(255, 255, 255, 0.05);
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-title{
+    color:#D7D454;
+}
